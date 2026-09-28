@@ -57,7 +57,7 @@ def main() -> None:
     embedding = all_chem.ETKDGv3()
     embedding.randomSeed = args.seed
     embedding.useRandomCoords = True
-    embedding.maxAttempts = 1000
+    embedding.maxIterations = 1000
     if all_chem.EmbedMolecule(molecule, embedding) != 0:
         raise RuntimeError("RDKit ETKDG embedding failed; no files were written.")
     mmff_status = all_chem.MMFFOptimizeMolecule(molecule, maxIters=2000)
