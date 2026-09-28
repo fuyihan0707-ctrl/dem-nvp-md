@@ -1,0 +1,12 @@
+# Generated coordinates, GROMACS intermediate files, and run evidence stay local.
+runs/
+build/
+*.gro
+*.xtc
+*.trr
+*.edr
+*.log
+*.cpt
+*.tpr
+*.mdout.mdp
+

@@ -1,0 +1,11 @@
+runs/
+build/
+*.gro
+*.xtc
+*.trr
+*.edr
+*.log
+*.cpt
+*.tpr
+*.mdout.mdp
+
