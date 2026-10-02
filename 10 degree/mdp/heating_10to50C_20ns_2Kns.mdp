@@ -1,0 +1,37 @@
+; One-way 10 to 50 C screening ramp at 2 K/ns under C-rescale NPT.
+; 20 ns = 10000000 steps.  Temperature rises linearly from 283.15 to 323.15 K.
+; Each 1 K interval lasts 500 ps = 250000 steps, which is also the trajectory
+; and energy output interval for temperature-window analysis.
+integrator               = md
+dt                       = 0.002
+nsteps                   = 10000000
+continuation             = yes
+constraints              = h-bonds
+constraint-algorithm     = lincs
+lincs-order              = 4
+cutoff-scheme            = Verlet
+nstlist                  = 20
+rcoulomb                 = 1.0
+rvdw                     = 1.0
+coulombtype              = PME
+pme-order                = 4
+fourierspacing           = 0.12
+vdwtype                  = Cut-off
+DispCorr                 = EnerPres
+tcoupl                   = V-rescale
+tc-grps                  = System
+tau-t                    = 1.0
+ref-t                    = 283.15
+annealing                = single
+annealing-npoints        = 2
+annealing-time           = 0 20000
+annealing-temp           = 283.15 323.15
+pcoupl                   = C-rescale
+pcoupltype               = isotropic
+tau-p                    = 5.0
+ref-p                    = 1.0
+compressibility          = 4.5e-5
+gen-vel                  = no
+nstenergy                = 250000
+nstlog                   = 50000
+nstxout-compressed       = 250000

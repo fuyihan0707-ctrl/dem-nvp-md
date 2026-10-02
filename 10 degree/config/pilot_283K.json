@@ -18,6 +18,17 @@
       "NVP": {"C": 6, "H": 9, "N": 1, "O": 1}
     }
   },
+  "parameterization": {
+    "force_field": "GAFF2",
+    "charge_model": "AM1-BCC",
+    "qm_theory": "AM1",
+    "grms_tol_kcal_mol_angstrom": 0.5,
+    "omp_num_threads": 16,
+    "charge_neutralization": "uniform correction across 412 atoms with a recorded decimal-rounding closure",
+    "initial_mol2_charge_residual_e": -0.003005,
+    "neutralization_delta_e_per_atom": 0.000007293689,
+    "scope": "rapid screening for the full 412-atom capped chain; retain the reviewed parameter assets as a local immutable copy for this temperature case"
+  },
   "solvent": {
     "water_model": "TIP3P",
     "water_formula": {"H": 2, "O": 1},

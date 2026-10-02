@@ -13,3 +13,9 @@ Every analysis requires `parameters/atom_mapping.json`, which must name the DEM 
 | `largest_cluster_fraction` | Do chains associate in the small box? | Largest cluster chain count divided by 4. | Detect association only, never macroscopic phase separation. |
 
 Hydration and contact cutoffs must be recorded in the run analysis manifest and held fixed across temperatures. The trajectory has 20 ps frames, suitable for distributions/block means; it is not suitable for a reliable water-residence or hydrogen-bond lifetime analysis. `S(q)`, binodal estimates, and images of phase domains are out of scope for this 3.2 nm screening box.
+
+Before structural statistics, use `src/summarize_thermo_blocks.py` to compare consecutive trajectory blocks for temperature, volume, density, pressure and potential-energy drift. Its JSON output records arithmetic means only; it does not establish full thermodynamic equilibration. Use the same block definition across temperatures when comparing mechanism indicators.
+
+Create the GROMACS index only through `src/build_analysis_groups.py`. It replicates the reviewed one-chain atom indices from `chemical_model.json` after verifying the final GRO atom order; it does not infer chemical groups from generic force-field names.
+
+Use `src/summarize_interchain_contacts.py` only with interchain, same-chemistry contact selections. A positive contact makes a chain-pair edge when reporting `largest_cluster_fraction`; its count convention is unique atoms in the first chain's group, not atom-pair contacts.

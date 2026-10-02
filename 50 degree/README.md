@@ -74,6 +74,16 @@ Writing a generated Packmol input requires an explicit path and refuses to overw
 python3 -B src/build_packmol_input.py --write build/packmol.inp
 ```
 
+For the current 3.2 nm pilot, `src/build_staged_packmol_inputs.py` is the preferred construction route. It writes separate, non-overwriting stage-1 and stage-2 Packmol instructions: whole-chain placement followed by water packing around the fixed accepted polymer positions. It does not run Packmol. Use a new build directory for each attempt:
+
+```sh
+python3 -B src/build_staged_packmol_inputs.py --output-dir build/<new-attempt>
+```
+
+The optional `--tolerance-angstrom` override applies only to a recorded construction attempt; it does not alter GAFF2/TIP3P non-bonded parameters. A reduced value may be used when whole-chain placement at the canonical 2.0 Å tolerance cannot converge, but the resulting coordinates require energy-minimization checks before use. `--box-length-nm` may define a larger, temporary construction box for rigid-chain placement; it must be recorded in the attempt manifest and then relaxed under the stated 1 bar NPT protocol, while the canonical configuration remains unchanged. Add `--periodic-boundary` only with Packmol 20.15 or later to emit a `pbc` box matching the effective construction length; the server's separately compiled Packmol 21.2.3 is the supported route. The system Packmol 20.010 lacks this keyword and must not be used for the periodic pilot.
+
+`src/wrap_pdb_coordinates.py` creates a new, atom-order-preserving PDB copy with coordinates wrapped into the construction box. Use it only when a periodic Packmol output must be passed back as a fixed molecule for a later packing stage; the wrap changes coordinate images, not the topology or force field.
+
 ## MDP stages and data processing rules
 
 `mdp/em.mdp`, `mdp/nvt_200ps.mdp`, `mdp/npt_2ns.mdp`, and `mdp/production_20ns.mdp` use 2 fs steps, constrained bonds to hydrogen, PME electrostatics, 1.0 nm real-space cutoffs, and 20 ps compressed-trajectory spacing. They are candidate controls that require a topology/GROMACS compatibility check before use. Analyses must discard the explicitly documented equilibration interval, normalize hydration/contact counts by group or chain, and retain blockwise time series rather than reporting a single unqualified average.
